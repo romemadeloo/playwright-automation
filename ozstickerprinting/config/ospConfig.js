@@ -12,13 +12,13 @@ export const ospConfig = {
     },
     dev: {
       baseUrl: 'https://dev.ozstickerprinting.com/',
-      buttonBadges: 'https://dev-new-product.ozstickerprinting.com/badges/button-badge?featured=1', // sample product
+      buttonBadges: 'https://dev.ozstickerprinting.com/badges/button-badge?featured=1', // sample product
     },
   },
 
   credentials: {
     email: 'trainee81.glophics@gmail.com',
-    password: '1234567',
+    password: '123456',
   },
 
   xpaths: {

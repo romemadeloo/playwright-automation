@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import fs from 'fs';
 
-const expected = JSON.parse(fs.readFileSync('ozstickerprinting/test/tesData/buttonBadgesContent.json', 'utf-8'));
+const expected = JSON.parse(fs.readFileSync('ozstickerprinting/test/testData/buttonBadgesContent.json', 'utf-8'));
 
 test.describe('🧾 Product Page: Button Badge', () => {
   test.beforeEach(async ({ page }) => {
@@ -51,7 +51,7 @@ test.describe('🧾 Product Page: Button Badge', () => {
 
       // ✅ Titles
       await expect(content.locator('h2.content-title')).toHaveText(expected.content_container.title);
-      await expect(content.locator('h6.content-subtitle')).toHaveText(expected.content_container.subtitle);
+      await expect(content.locator('h5.content-subtitle')).toHaveText(expected.content_container.subtitle);
 
       // ✅ Descriptions
       const descText = (await content.locator('p.content-description').allTextContents()).join(' ');

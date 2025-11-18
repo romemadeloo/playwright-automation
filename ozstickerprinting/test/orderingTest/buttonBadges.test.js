@@ -5,7 +5,7 @@ import { saveResultSheet } from '../../../utils/saveResult.js';
 import * as XLSX from 'xlsx';
 import fs from 'fs';
 
-// Extend timeout (50 min)
+// Extend timeout (50 minutes)
 test.setTimeout(3000000);
 
 // 🧭 Helper: scroll into view then click
@@ -34,7 +34,7 @@ async function scrollAndClick(page, xpath, description) {
   }
 }
 
-test('🛒 Add to Cart Flow - Button Badges (ozstickerprint) - All Shapes', async ({ page }) => {
+test('🛒 Add to Cart Flow - Button Badges (ozstickerprinting) - All Shapes', async ({ page }) => {
   const env = process.env.ENV || 'dev';
   const targetEnv = ospConfig.environment[env];
   const baseUrl = targetEnv.baseUrl;
@@ -57,8 +57,8 @@ test('🛒 Add to Cart Flow - Button Badges (ozstickerprint) - All Shapes', asyn
     // 3️⃣ DEFINE TEST DATA
     const shapes = [
       { name: 'Circle', xpath: '//*[@id="product_details"]/div[1]/aside/div[1]/section[2]/div/div[1]/ul/li[1]' },
-      // { name: 'Square', xpath: '//*[@id="product_details"]/div[1]/aside/div[1]/section[2]/div/div[1]/ul/li[2]' },
-      // { name: 'Heart', xpath: '//*[@id="product_details"]/div[1]/aside/div[1]/section[2]/div/div[1]/ul/li[3]' }
+      { name: 'Square', xpath: '//*[@id="product_details"]/div[1]/aside/div[1]/section[2]/div/div[1]/ul/li[2]' },
+      { name: 'Heart', xpath: '//*[@id="product_details"]/div[1]/aside/div[1]/section[2]/div/div[1]/ul/li[3]' }
     ];
 
     const circleSizes = [
@@ -74,23 +74,21 @@ test('🛒 Add to Cart Flow - Button Badges (ozstickerprint) - All Shapes', asyn
     ];
 
     const quantities = [
-      // { qty: 5, xpath: '//*[@id="product_details"]/div[1]/aside/div[1]/section[5]/div[2]/div[1]/ul/li[1]' },
-      // { qty: 10, xpath: '//*[@id="product_details"]/div[1]/aside/div[1]/section[5]/div[2]/div[1]/ul/li[2]' },
-      // { qty: 20, xpath: '//*[@id="product_details"]/div[1]/aside/div[1]/section[5]/div[2]/div[1]/ul/ul/li[1]' },
-      // { qty: 30, xpath: '//*[@id="product_details"]/div[1]/aside/div[1]/section[5]/div[2]/div[1]/ul/ul/li[2]' },
-      // { qty: 50, xpath: '//*[@id="product_details"]/div[1]/aside/div[1]/section[5]/div[2]/div[1]/ul/ul/li[3]' },
-      // { qty: 100, xpath: '//*[@id="product_details"]/div[1]/aside/div[1]/section[5]/div[2]/div[1]/ul/ul/li[4]' },
-      // { qty: 200, xpath: '//*[@id="product_details"]/div[1]/aside/div[1]/section[5]/div[2]/div[1]/ul/ul/li[5]' },
-      { qty: 300, xpath: '//*[@id="product_details"]/div[1]/aside/div[1]/section[5]/div[2]/div[1]/ul/ul/li[6]' },
-      { qty: 500, xpath: '//*[@id="product_details"]/div[1]/aside/div[1]/section[5]/div[2]/div[1]/ul/ul/li[7]' },
-      { qty: 1000, xpath: '//*[@id="product_details"]/div[1]/aside/div[1]/section[5]/div[2]/div[1]/ul/ul/li[8]' }
+      { qty: 10, xpath: '//*[@id="product_details"]/div[1]/aside/div[1]/section[5]/div[2]/div[1]/ul/li[1]' },
+      { qty: 20, xpath: '//*[@id="product_details"]/div[1]/aside/div[1]/section[5]/div[2]/div[1]/ul/li[2]' },
+      { qty: 30, xpath: '//*[@id="product_details"]/div[1]/aside/div[1]/section[5]/div[2]/div[1]/ul/ul/li[1]' },
+      { qty: 50, xpath: '//*[@id="product_details"]/div[1]/aside/div[1]/section[5]/div[2]/div[1]/ul/ul/li[2]' },
+      { qty: 100, xpath: '//*[@id="product_details"]/div[1]/aside/div[1]/section[5]/div[2]/div[1]/ul/ul/li[3]' },
+      { qty: 200, xpath: '//*[@id="product_details"]/div[1]/aside/div[1]/section[5]/div[2]/div[1]/ul/ul/li[4]' },
+      { qty: 300, xpath: '//*[@id="product_details"]/div[1]/aside/div[1]/section[5]/div[2]/div[1]/ul/ul/li[5]' },
+      { qty: 500, xpath: '//*[@id="product_details"]/div[1]/aside/div[1]/section[5]/div[2]/div[1]/ul/ul/li[6]' },
+      { qty: 1000, xpath: '//*[@id="product_details"]/div[1]/aside/div[1]/section[5]/div[2]/div[1]/ul/ul/li[7]' }
     ];
 
     const packagingOptions = [
       { label: 'No', xpath: '//*[@id="product_details"]/div[1]/aside/div[1]/section[6]/div/div[1]/ul/li[1]' },
       { label: 'Yes', xpath: '//*[@id="product_details"]/div[1]/aside/div[1]/section[6]/div/div[1]/ul/li[2]' }
     ];
-
 
     const uploadModalXPath = 'xpath=//*[@id="__layout"]/div/div[1]/header/div[3]/div';
     const artworkInputXPath = 'xpath=//*[@id="artwork_input_file"]';
@@ -109,7 +107,7 @@ test('🛒 Add to Cart Flow - Button Badges (ozstickerprint) - All Shapes', asyn
 
       const sizes = shape.name === 'Circle'
         ? circleSizes
-        : [{ label: shape.name === 'Square' ? '37x37mm' : '52x57mm', xpath: '//*[@id="product_details"]/div[1]/aside/div[1]/section[3]/div/div/ul/li[1]' }];
+        : [{ label: shape.name === 'Square' ? '37x37mm' : '57x51mm', xpath: '//*[@id="product_details"]/div[1]/aside/div[1]/section[3]/div/div/ul/li[1]' }];
 
       for (const size of sizes) {
         await scrollAndClick(page, size.xpath, `Size: ${size.label}`);
@@ -137,61 +135,71 @@ test('🛒 Add to Cart Flow - Button Badges (ozstickerprint) - All Shapes', asyn
             await scrollAndClick(page, qty.xpath, `Quantity: ${qty.qty}`);
             await page.waitForTimeout(1000);
 
-            // 🎁 INDIVIDUAL PACKAGING OPTIONS LOOP
+            // 🎁 LOOP THROUGH PACKAGING OPTIONS
             for (const packaging of packagingOptions) {
-            let priceValue = 0;
+              try {
+                await scrollAndClick(page, packaging.xpath, `Individual Packaging: ${packaging.label}`);
+                await page.waitForTimeout(1000);
 
-            try {
-              await scrollAndClick(page, packaging.xpath, `Individual Packaging: ${packaging.label}`);
-              await page.waitForTimeout(800);
+                // Get price and combo info
+                const comboInfo = (await page.locator('xpath=//*[@id="product_details"]/div[1]/aside/div[2]').textContent())?.trim() || '';
+                const priceText = await page.locator('xpath=//*[@id="product_details"]/div[1]/aside/div[3]/div[1]/h2').textContent();
+                const priceValue = parseFloat(priceText.replace(/[^0-9.]/g, '')) || 0;
 
-              // Get price after selecting this packaging
-              const priceText = await page.locator('xpath=//*[@id="product_details"]/div[1]/aside/div[3]/div[1]/h2').textContent();
-              priceValue = parseFloat(priceText.replace(/[^0-9.]/g, ''));
+                console.log(`ℹ️ comboInfo: ${comboInfo}`);
+                console.log(`ℹ️ price: ${priceText}`);
 
-              // Save results
-              results.push({
-                Shape: shape.name,
-                Size: size.label,
-                Finishing: finishing.name,
-                Quantity: qty.qty,
-                IndividualPackaging: packaging.label,
-                Price: `S$${priceValue.toFixed(2)}`
-              });
+                // Extract shipping info
+                let shipping = '';
+                const match = comboInfo.match(/dispatched around (.+)/i);
+                if (match) shipping = match[1].trim();
 
-              // Add to cart & upload artwork
-              await scrollAndClick(page, '//*[@id="product_details"]/div[1]/aside/div[3]/div[2]/button[1]', 'Add to Cart');
-              await page.waitForSelector(uploadModalXPath, { timeout: 5000 });
-              const filePath = `Materials/${uploadCounter}.png`;
-              await page.setInputFiles(artworkInputXPath, filePath);
+                // Record result
+                results.push({
+                  Shape: shape.name,
+                  Size: size.label,
+                  Finishing: finishing.name,
+                  IndividualPackaging: packaging.label,
+                  Quantity: qty.qty,
+                  Price: priceValue,
+                  Shipping: shipping,
+                  ComboInfo: comboInfo.replace(/\s+/g, ' ')
+                });
 
-              const instructionText = `${shape.name} / ${size.label} / ${finishing.name} / Qty: ${qty.qty} / Packaging: ${packaging.label} / Price: S$${priceValue.toFixed(2)}`;
-              await page.locator(specialInstructionXPath).fill(instructionText);
-              await page.locator(continueButtonXPath).click();
-              await page.waitForTimeout(1000);
+                // Add to Cart
+                await scrollAndClick(page, '//*[@id="product_details"]/div[1]/aside/div[3]/div[2]/button[1]', 'Add to Cart');
+                await page.waitForSelector(uploadModalXPath, { timeout: 5000 });
 
-              // Close cart modal
-              try { await page.locator(cartCloseXPath).click({ timeout: 5000 }); } catch {}
+                const filePath = `Materials/${uploadCounter}.png`;
+                await page.setInputFiles(artworkInputXPath, filePath);
 
-              uploadCounter++;
-              if (uploadCounter > maxFiles) uploadCounter = 1;
+                const instructionText = `${shape.name} / ${size.label} / ${finishing.name} / Qty: ${qty.qty} / Packaging: ${packaging.label} / Price: $${priceValue.toFixed(2)}`;
+                await page.locator(specialInstructionXPath).fill(instructionText);
+                await page.locator(continueButtonXPath).click();
+                await page.waitForTimeout(1000);
 
-            } catch (e) {
-              console.warn(`⚠️ Packaging ${packaging.label} failed: ${e.message}`);
+                // Close cart modal
+                try {
+                  await page.locator(cartCloseXPath).click({ timeout: 5000 });
+                } catch {}
+
+                uploadCounter++;
+                if (uploadCounter > maxFiles) uploadCounter = 1;
+              } catch (e) {
+                console.warn(`⚠️ Packaging ${packaging.label} failed: ${e.message}`);
+              }
             }
-          }
-
-            await page.waitForTimeout(1000);
-          } // qty
-        } // finishing
-      } // size
-    } // shape
+          } // quantity loop
+        } // finishing loop
+      } // size loop
+    } // shape loop
   } catch (err) {
     console.error(`❌ Test interrupted: ${err.message}`);
   } finally {
+    // 🧾 PRICE COMPARISON
     try {
       console.log('🧮 Comparing prices with baseline...');
-      const baselinePath = 'ozstickerprint/test/pricingData/baselinePrice.json';
+      const baselinePath = 'ozstickerprinting/test/pricingData/baselinePrice.json';
       const baselineData = JSON.parse(fs.readFileSync(baselinePath, 'utf-8'));
 
       const productName = 'Button Badges';
@@ -210,13 +218,25 @@ test('🛒 Add to Cart Flow - Button Badges (ozstickerprint) - All Shapes', asyn
 
         const [width, height] = result.Size.replace('mm', '').split('x').map(n => parseFloat(n.trim()));
         const qtyKey = result.Quantity.toString();
-        const actual = parseFloat(result.Price.replace(/[^0-9.]/g, ''));
+        const actual = result.Price;
         const matched = shapeGroup.find(s => s.width === width && s.height === height);
 
         if (matched && matched[qtyKey] !== undefined) {
-          const expected = matched[qtyKey];
+          let expected = matched[qtyKey];
+
+          // 🧩 Adjustment for Circle + Individual Packaging = Yes
+          if (result.Shape.toLowerCase() === 'circle' && result.IndividualPackaging?.toLowerCase() === 'yes') {
+            const packagingExtra = { 300: 23, 500: 39, 1000: 75 };
+            if (packagingExtra[qtyKey]) {
+              expected += packagingExtra[qtyKey];
+              console.log(`📦 Added packaging cost for ${qtyKey}: +${packagingExtra[qtyKey]} (New expected: ${expected})`);
+            }
+          }
+
           const diff = Math.abs(expected - actual);
-          result.Status = diff <= 0.5 ? '✅ Match' : `❌ Mismatch (Expected: ${expected}, Got: ${actual})`;
+          result.Status = diff <= 0.5
+            ? '✅ Match'
+            : `❌ Mismatch (Expected: ${expected}, Got: ${actual})`;
         } else {
           result.Status = '⚠️ No baseline data for this size/qty';
         }

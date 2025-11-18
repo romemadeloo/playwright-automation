@@ -47,7 +47,7 @@ async function scrollAndClick(page, xpath, description) {
 }
 
 
-test('🛒 Add to Cart Flow - Button Badges (SingaPrinting) - All Shapes', async ({ page }) => {
+test('🛒 Add to Cart Flow - Button Badges (ozstickerprinting) - All Shapes', async ({ page }) => {
   const env = process.env.ENV || 'dev';
   const targetEnv = ospConfig.environment[env];
   const baseUrl = targetEnv.baseUrl;
@@ -233,7 +233,7 @@ test('🛒 Add to Cart Flow - Button Badges (SingaPrinting) - All Shapes', async
     } finally {
     try {
       console.log('🧮 Comparing prices with baseline...');
-      const baselinePath = 'singaprinting/test/pricingData/baselinePrice.json';
+      const baselinePath = 'ozstickerprinting/test/pricingData/baselinePrice.json';
       const baselineData = JSON.parse(fs.readFileSync(baselinePath, 'utf-8'));
 
       // ✅ Must match JSON key exactly
