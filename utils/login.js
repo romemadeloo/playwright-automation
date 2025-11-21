@@ -2,6 +2,7 @@ import { expect } from '@playwright/test';
 import { sgConfig } from '../singaprinting/config/sgConfig.js';
 import { ospConfig } from '../ozstickerprinting/config/ospConfig.js';
 
+
 /**
  * Automatically logs in based on the test path (e.g., singaprinting/test or ozstickerprinting/test)
  */
@@ -26,6 +27,7 @@ export async function login(page, env = process.env.ENV || 'live') {
   try {
     // Step 1: Go to homepage
     await page.goto(baseUrl, { waitUntil: 'domcontentloaded' });
+
 
     // Step 2: Open login modal
     await page.locator(`xpath=${xpaths.loginIcon}`).click();

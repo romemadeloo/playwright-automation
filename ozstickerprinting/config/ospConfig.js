@@ -18,7 +18,7 @@ export const ospConfig = {
 
   credentials: {
     email: 'trainee81.glophics@gmail.com',
-    password: '123456',
+    password: '1234567',
   },
 
   xpaths: {

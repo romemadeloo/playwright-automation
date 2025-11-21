@@ -38,6 +38,8 @@ test('🛒 Add to Cart Flow - Custom Magnets (ozstickerprinting) - All Shapes', 
   await page.goto(productUrl, { waitUntil: 'domcontentloaded' });
   console.log(`✅ Navigated to Custom Magnets: ${productUrl}`);
 
+
+
   // 3️⃣ DEFINE TEST DATA
   const shapes = [
     { name: 'Circle', xpath: '//*[@id="product_details"]/div[1]/aside/div[1]/section[2]/div/div[1]/ul/li[1]' },

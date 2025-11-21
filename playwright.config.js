@@ -20,10 +20,20 @@ export default defineConfig({
     ['html', { outputFolder: 'playwright-report', open: 'never' }],
   ],
   projects: [
-    { name: 'chromium', use: { channel: 'chrome' } },
-    { name: 'firefox', use: { channel: 'firefox' } },
-    { name: 'webkit', use: { channel: 'webkit' } },
+    {
+      name: 'chromium',
+      use: { channel: 'chrome' } // ✅ ok
+    },
+    {
+      name: 'firefox',
+      use: { browserName: 'firefox' } // ✅ remove channel
+    },
+    {
+      name: 'webkit',
+      use: { browserName: 'webkit' } // ✅ remove channel
+    },
   ],
+
   fullyParallel: true,
   retries: isCI ? 2 : 0,
 });
