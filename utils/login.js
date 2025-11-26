@@ -1,6 +1,7 @@
 import { expect } from '@playwright/test';
 import { sgConfig } from '../singaprinting/config/sgConfig.js';
 import { ospConfig } from '../ozstickerprinting/config/ospConfig.js';
+import { sdConfig } from '../stickerdot/config/sdConfig.js';
 
 
 /**
@@ -13,8 +14,17 @@ export async function login(page, env = process.env.ENV || 'live') {
   const isOsp = stack.includes('ozstickerprinting');
 
   // 🧩 Choose config based on detection
-  const config = isOsp ? ospConfig : sgConfig;
-  const accountName = isOsp ? 'ozstickerprinting' : 'singaprinting';
+  let config, accountName;
+  if (isOsp) {
+    config = ospConfig;
+    accountName = 'ozstickerprinting';
+  } else if (isSd) {
+    config = sdConfig;
+    accountName = 'stickerdot';
+  } else {
+    config = sgConfig;
+    accountName = 'singaprinting';
+  }
 
   const targetEnv = config.environment[env];
   const { credentials, xpaths } = config;

@@ -22,7 +22,7 @@ export const ospConfig = {
   },
 
   xpaths: {
-    // 🔹 Header & Login
+    // Header & Login
     loginIcon: '//*[@id="__layout"]/div/div[1]/header/div[1]/div/div/div[2]/ul/li[2]/div/div/a',
     dropdownMenu: '//*[@id="__layout"]/div/div[1]/header/div[1]/div/div/div[2]/ul/li[2]/div/div[2]',
     signInButton: '//*[@id="__layout"]/div/div[1]/header/div[1]/div/div/div[2]/ul/li[2]/div/div[2]/ul/li[1]/button',
