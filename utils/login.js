@@ -12,6 +12,7 @@ export async function login(page, env = process.env.ENV || 'live') {
   const stack = new Error().stack || '';
   const isSg = stack.includes('singaprinting');
   const isOsp = stack.includes('ozstickerprinting');
+  const isSd = stack.includes('stickerdot');
 
   // 🧩 Choose config based on detection
   let config, accountName;
@@ -43,17 +44,17 @@ export async function login(page, env = process.env.ENV || 'live') {
     await page.locator(`xpath=${xpaths.loginIcon}`).click();
     await page.waitForSelector(`xpath=${xpaths.dropdownMenu}`);
     await page.locator(`xpath=${xpaths.signInButton}`).click();
-    console.log('✅ Opened login modal.');
+    console.log('Opened login modal.');
 
     // Step 3: Fill credentials
     await page.waitForSelector(`xpath=${xpaths.loginModal}`);
     await page.locator(`xpath=${xpaths.emailField}`).fill(credentials.email);
     await page.locator(`xpath=${xpaths.passwordField}`).fill(credentials.password);
-    console.log('✅ Entered credentials.');
+    console.log('Entered credentials.');
 
     // Step 4: Submit form
     await page.locator(`xpath=${xpaths.signInSubmit}`).click();
-    console.log('✅ Submitted login form.');
+    console.log('Submitted login form.');
 
     // Step 5: Detect success or failure
     await page.waitForTimeout(2000);

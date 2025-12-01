@@ -11,14 +11,14 @@ export const sdConfig = {
       productSample: 'https://www.stickerdot.co.nzstickers/paper/art?featured=art-paper-roll', // sample product
     },
     dev: {
-      baseUrl: 'https://dev.stickerdot.co.nz',
+      baseUrl: 'https://dev-new-product.stickerdot.co.nz/',
       buttonBadges: 'https://dev.stickerdot.co.nzbadges/button-badge?featured=1', // sample product
     },
   },
 
   credentials: {
     email: 'trainee81.glophics@gmail.com',
-    password: '1234567',
+    password: '123456',
   },
 
   xpaths: {
@@ -32,11 +32,11 @@ export const sdConfig = {
     signInSubmit: '//*[@id="#modal"]/div/div/div[2]/div/form/div[4]/button',
     errorMessage: '//*[@id="#modal"]/div/div/div[2]/div/form/p',
 
-    uploadModalXPath: 'xpath=//*[@id="__layout"]/div/div[1]/header/div[3]/div',
-    artworkInputXPath: 'xpath=//*[@id="artwork_input_file"]',
-    specialInstructionXPath: 'xpath=//*[@id="__layout"]/div/div[1]/header/div[3]/div/div[2]/div[1]/textarea',
-    continueButtonXPath: 'xpath=//*[@id="__layout"]/div/div[1]/header/div[3]/div/div[2]/div[2]/div/button',
-    cartCloseXPath: 'xpath=//*[@id="__layout"]/div/div[1]/header/div[1]/div/div/div[2]/ul/li[3]/div/a',
+    uploadModalXPath: '//*[@id="__layout"]/div/div[1]/header/div[3]/div',
+    artworkInputXPath: '//*[@id="__layout"]/div/div[1]/header/div[3]/div/form/label[1]/input',
+    specialInstructionXPath: '//*[@id="__layout"]/div/div[1]/header/div[3]/div/form/div[1]',
+    continueButtonXPath: '//*[@id="__layout"]/div/div[1]/header/div[3]/div/form/div[2]/button',
+    cartCloseXPath: '//*[@id="__layout"]/div/div[1]/header/div[1]/div/div/div[2]/ul/li[3]/div/a',
   },
 
   urls: {
