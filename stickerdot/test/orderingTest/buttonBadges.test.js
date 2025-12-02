@@ -58,8 +58,8 @@ test('Add to Cart Flow - Button Badges (stickerdot) - All Shapes', async ({ page
 
     // 3️ DEFINE TEST DATA
     const shapes = [
-      //{ name: 'Circle', xpath: '//*[@id="__layout"]/div/div[1]/div[2]/section/div[1]/aside/form/div[1]/div/div/div[1]' },
-      //{ name: 'Square', xpath: '//*[@id="__layout"]/div/div[1]/div[2]/section/div[1]/aside/form/div[1]/div/div/div[2]' },
+      { name: 'Circle', xpath: '//*[@id="__layout"]/div/div[1]/div[2]/section/div[1]/aside/form/div[1]/div/div/div[1]' },
+      { name: 'Square', xpath: '//*[@id="__layout"]/div/div[1]/div[2]/section/div[1]/aside/form/div[1]/div/div/div[2]' },
       { name: 'Heart', xpath: '//*[@id="__layout"]/div/div[1]/div[2]/section/div[1]/aside/form/div[1]/div/div/div[3]' }
     ];
 

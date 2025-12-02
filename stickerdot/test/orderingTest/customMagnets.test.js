@@ -42,7 +42,7 @@ test('🛒 Add to Cart Flow - Custom Magnets (stickerdot) - All Shapes', async (
 
   // 3️ DEFINE TEST DATA
     const shapes = [
-      // { name: 'Circle',         xpath: '//*[@id="__layout"]/div/div[1]/div[2]/section/div[1]/aside/form/div[1]/div/div/div[1]/label/i/em' },
+      { name: 'Circle',         xpath: '//*[@id="__layout"]/div/div[1]/div[2]/section/div[1]/aside/form/div[1]/div/div/div[1]/label/i/em' },
       { name: 'Rectangle',      xpath: '//*[@id="__layout"]/div/div[1]/div[2]/section/div[1]/aside/form/div[1]/div/div/div[2]/label/i' },
       { name: 'Custom',         xpath: '//*[@id="__layout"]/div/div[1]/div[2]/section/div[1]/aside/form/div[1]/div/div/div[3]/label/i' }
     ];
