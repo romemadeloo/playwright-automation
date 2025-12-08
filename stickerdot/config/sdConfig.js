@@ -7,12 +7,12 @@ export const sdConfig = {
 
   environment: {
     live: {
-      baseUrl: 'https://www.stickerdot.co.nz',
+      baseUrl: 'https://www.stickerdot.co.nz/',
       productSample: 'https://www.stickerdot.co.nzstickers/paper/art?featured=art-paper-roll', // sample product
     },
     dev: {
-      baseUrl: 'https://dev-new-product.stickerdot.co.nz/',
-      buttonBadges: 'https://dev.stickerdot.co.nzbadges/button-badge?featured=1', // sample product
+      baseUrl: 'https://dev.stickerdot.co.nz/',
+      buttonBadges: 'https://dev.stickerdot.co.nz/button-badge?featured=1', // sample product
     },
   },
 

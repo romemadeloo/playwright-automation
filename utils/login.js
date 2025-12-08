@@ -2,6 +2,7 @@ import { expect } from '@playwright/test';
 import { sgConfig } from '../singaprinting/config/sgConfig.js';
 import { ospConfig } from '../ozstickerprinting/config/ospConfig.js';
 import { sdConfig } from '../stickerdot/config/sdConfig.js';
+import { smConfig } from '../stickermarket/config/smConfig.js';
 
 
 /**
@@ -9,23 +10,27 @@ import { sdConfig } from '../stickerdot/config/sdConfig.js';
  */
 export async function login(page, env = process.env.ENV || 'live') {
   // 🕵️ Detect account name from current test path
-  const stack = new Error().stack || '';
-  const isSg = stack.includes('singaprinting');
-  const isOsp = stack.includes('ozstickerprinting');
-  const isSd = stack.includes('stickerdot');
+const stack = new Error().stack || '';
+const isSg = stack.includes('singaprinting');
+const isOsp = stack.includes('ozstickerprinting');
+const isSd = stack.includes('stickerdot');
+const isSm = stack.includes('stickermarket');
 
-  // 🧩 Choose config based on detection
-  let config, accountName;
-  if (isOsp) {
-    config = ospConfig;
-    accountName = 'ozstickerprinting';
-  } else if (isSd) {
-    config = sdConfig;
-    accountName = 'stickerdot';
-  } else {
-    config = sgConfig;
-    accountName = 'singaprinting';
-  }
+// 🧩 Choose config based on detection
+let config, accountName;
+if (isOsp) {
+  config = ospConfig;
+  accountName = 'ozstickerprinting';
+} else if (isSd) {
+  config = sdConfig;
+  accountName = 'stickerdot';
+} else if (isSm) {
+  config = smConfig; 
+  accountName = 'stickermarket';
+} else {
+  config = sgConfig;
+  accountName = 'singaprinting';
+}
 
   const targetEnv = config.environment[env];
   const { credentials, xpaths } = config;

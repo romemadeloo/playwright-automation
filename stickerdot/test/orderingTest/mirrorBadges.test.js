@@ -51,35 +51,35 @@ test(' Add to Cart Flow - Mirror Badges (stickerdot) - All Shapes', async ({ pag
 
     // 3️ DEFINE TEST DATA
     const shapes = [
-      { name: 'Circle', xpath: '//*[@id="__layout"]/div/div[1]/div[2]/section/div[1]/aside/form/div[1]/div/div/div/label/i' },
+      { name: 'Circle',                     xpath: '//*[@id="__layout"]/div/div[1]/div/section/div[1]/aside/form/div[1]/div/div/div/label/i/em' },
     ];
 
     const circleSizes = [
-      { label: '58x58mm', xpath: '//*[@id="__layout"]/div/div[1]/div[2]/section/div[1]/aside/form/div[2]/div/div[1]/label/i' },
-      { label: '75x75mm', xpath: '//*[@id="__layout"]/div/div[1]/div[2]/section/div[1]/aside/form/div[2]/div/div[2]/label/i' },
+      { label: '58x58mm',                   xpath: '//*[@id="__layout"]/div/div[1]/div/section/div[1]/aside/form/div[2]/div/div[1]/label/i' },
+      { label: '75x75mm',                   xpath: '//*[@id="__layout"]/div/div[1]/div/section/div[1]/aside/form/div[2]/div/div[2]/label/i' },
     ];
 
     const finishings = [
-      { name: 'Gloss', xpath: '//*[@id="__layout"]/div/div[1]/div[2]/section/div[1]/aside/form/div[4]/div/div[1]/label/i' },
-      { name: 'Matte', xpath: '//*[@id="__layout"]/div/div[1]/div[2]/section/div[1]/aside/form/div[4]/div/div[2]/label/i' },
+      { name: 'Gloss',                      xpath: '//*[@id="__layout"]/div/div[1]/div/section/div[1]/aside/form/div[4]/div/div[1]/label/i' },
+      { name: 'Matte',                      xpath: '//*[@id="__layout"]/div/div[1]/div/section/div[1]/aside/form/div[4]/div/div[2]/label/i' },
     ];
 
     //  Individual Packaging (Yes / No)
     const individualPackagingOptions = [
-      { name: 'Yes', xpath: '//*[@id="__layout"]/div/div[1]/div[2]/section/div[1]/aside/form/div[6]/div/div[1]/label/i' },
-      { name: 'No', xpath: '//*[@id="__layout"]/div/div[1]/div[2]/section/div[1]/aside/form/div[6]/div/div[2]/label/i' },
+      { name: 'Yes',                        xpath: '//*[@id="__layout"]/div/div[1]/div[2]/section/div[1]/aside/form/div[6]/div/div[1]/label/i' },
+      { name: 'No',                         xpath: '//*[@id="__layout"]/div/div[1]/div[2]/section/div[1]/aside/form/div[6]/div/div[2]/label/i' },
     ];
 
     const quantities = [
-      { qty: 10,   xpath: '//*[@id="__layout"]/div/div[1]/div[2]/section/div[1]/aside/form/div[5]/div/div[1]/label/i' },
-      { qty: 20,   xpath: '//*[@id="__layout"]/div/div[1]/div[2]/section/div[1]/aside/form/div[5]/div/div[2]/label/i' },
-      { qty: 30,   xpath: '//*[@id="__layout"]/div/div[1]/div[2]/section/div[1]/aside/form/div[5]/div/div[3]/div/ul/li[1]' },
-      { qty: 50,   xpath: '//*[@id="__layout"]/div/div[1]/div[2]/section/div[1]/aside/form/div[5]/div/div[3]/div/ul/li[2]' },
-      { qty: 100,  xpath: '//*[@id="__layout"]/div/div[1]/div[2]/section/div[1]/aside/form/div[5]/div/div[3]/div/ul/li[3]' },
-      { qty: 200,  xpath: '//*[@id="__layout"]/div/div[1]/div[2]/section/div[1]/aside/form/div[5]/div/div[3]/div/ul/li[4]' },
-      { qty: 300,  xpath: '//*[@id="__layout"]/div/div[1]/div[2]/section/div[1]/aside/form/div[5]/div/div[3]/div/ul/li[5]' },
-      { qty: 500,  xpath: '//*[@id="__layout"]/div/div[1]/div[2]/section/div[1]/aside/form/div[5]/div/div[3]/div/ul/li[6]' },
-      { qty: 1000, xpath: '//*[@id="__layout"]/div/div[1]/div[2]/section/div[1]/aside/form/div[5]/div/div[3]/div/ul/li[7]' },
+      { qty: 10,                            xpath: '//*[@id="__layout"]/div/div[1]/div/section/div[1]/aside/form/div[5]/div/div[1]/label/i' },
+      { qty: 20,                            xpath: '//*[@id="__layout"]/div/div[1]/div/section/div[1]/aside/form/div[5]/div/div[2]/label/i' },
+      { qty: 30,                            xpath: '//*[@id="__layout"]/div/div[1]/div/section/div[1]/aside/form/div[5]/div/div[3]/div/ul/li[1]' },
+      { qty: 50,                            xpath: '//*[@id="__layout"]/div/div[1]/div/section/div[1]/aside/form/div[5]/div/div[3]/div/ul/li[2]' },
+      { qty: 100,                           xpath: '//*[@id="__layout"]/div/div[1]/div/section/div[1]/aside/form/div[5]/div/div[3]/div/ul/li[3]' },
+      { qty: 200,                           xpath: '//*[@id="__layout"]/div/div[1]/div/section/div[1]/aside/form/div[5]/div/div[3]/div/ul/li[4]' },
+      { qty: 300,                           xpath: '//*[@id="__layout"]/div/div[1]/div/section/div[1]/aside/form/div[5]/div/div[3]/div/ul/li[5]' },
+      { qty: 500,                           xpath: '//*[@id="__layout"]/div/div[1]/div/section/div[1]/aside/form/div[5]/div/div[3]/div/ul/li[6]' },
+      { qty: 1000,                          xpath: '//*[@id="__layout"]/div/div[1]/div/section/div[1]/aside/form/div[5]/div/div[3]/div/ul/li[7]' },
     ];
 
     // XPaths for modal actions
@@ -110,7 +110,7 @@ test(' Add to Cart Flow - Mirror Badges (stickerdot) - All Shapes', async ({ pag
             for (const qty of quantities) {
               try {
                 // Click See More if visible
-                const seeMoreButton = page.locator('//*[@id="__layout"]/div/div[1]/div[2]/section/div[1]/aside/form/div[5]/div/div[3]/div/label/i');
+                const seeMoreButton = page.locator('//*[@id="__layout"]/div/div[1]/div/section/div[1]/aside/form/div[5]/div/div[3]/div/label/i');
                 if (await seeMoreButton.isVisible()) {
                   await seeMoreButton.first().click();
                   await page.waitForTimeout(1000);
@@ -120,15 +120,15 @@ test(' Add to Cart Flow - Mirror Badges (stickerdot) - All Shapes', async ({ pag
                 await page.waitForTimeout(800);
 
                 // Get price and combo info
-                const comboInfo = (await page.locator('//*[@id="__layout"]/div/div[1]/div[2]/section/div[1]/aside/form/div[7]/p[1]').textContent())?.trim() || '';
-                const priceText = await page.locator('//*[@id="__layout"]/div/div[1]/div[2]/section/div[1]/aside/form/div[8]/p/span[2]').textContent();
+                const comboInfo = (await page.locator('//*[@id="__layout"]/div/div[1]/div/section/div[1]/aside/form/div[7]/p[1]').textContent())?.trim() || '';
+                const priceText = await page.locator('//*[@id="__layout"]/div/div[1]/div/section/div[1]/aside/form/div[8]/p/span[2]').textContent();
                 const priceValue = parseFloat(priceText.replace(/[^0-9.]/g, '')) || 0;
 
                 console.log(`Combo Info: ${comboInfo}`);
                 console.log(`Price: ${priceText}`);
 
                 // Extract shipping info
-                const shippingXPath = '//*[@id="__layout"]/div/div[1]/div[2]/section/div[1]/aside/form/div[7]/p[2]';
+                const shippingXPath = '//*[@id="__layout"]/div/div[1]/div/section/div[1]/aside/form/div[7]/p[2]';
 
                 // Try to extract from comboInfo first
                 let shipping = '';
@@ -158,7 +158,7 @@ test(' Add to Cart Flow - Mirror Badges (stickerdot) - All Shapes', async ({ pag
               });
 
                 // Add to Cart
-                await scrollAndClick(page, '//*[@id="__layout"]/div/div[1]/div[2]/section/div[1]/aside/form/div[9]/div/button[1]', 'Add to Cart');
+                await scrollAndClick(page, '//*[@id="__layout"]/div/div[1]/div/section/div[1]/aside/form/div[9]/div/button[1]', 'Add to Cart');
 
                 await page.waitForSelector(uploadModalXPath, { timeout: 5000 });
                 const filePath = `Materials/${uploadCounter}.png`;

@@ -42,49 +42,49 @@ test('🛒 Add to Cart Flow - Custom Magnets (stickerdot) - All Shapes', async (
 
   // 3️ DEFINE TEST DATA
     const shapes = [
-      { name: 'Circle',         xpath: '//*[@id="__layout"]/div/div[1]/div[2]/section/div[1]/aside/form/div[1]/div/div/div[1]/label/i/em' },
-      { name: 'Rectangle',      xpath: '//*[@id="__layout"]/div/div[1]/div[2]/section/div[1]/aside/form/div[1]/div/div/div[2]/label/i' },
-      { name: 'Custom',         xpath: '//*[@id="__layout"]/div/div[1]/div[2]/section/div[1]/aside/form/div[1]/div/div/div[3]/label/i' }
+      { name: 'Circle',         xpath: '//*[@id="__layout"]/div/div[1]/div/section/div[1]/aside/form/div[1]/div/div/div[1]/label/i/em' },
+      { name: 'Rectangle',      xpath: '//*[@id="__layout"]/div/div[1]/div/section/div[1]/aside/form/div[1]/div/div/div[2]/label/i/em' },
+      { name: 'Custom',         xpath: '//*[@id="__layout"]/div/div[1]/div/section/div[1]/aside/form/div[1]/div/div/div[3]/label/i/em' }
     ];
 
     const circleSizes = [
-      { label: '30x30mm',       xpath: '//*[@id="__layout"]/div/div[1]/div[2]/section/div[1]/aside/form/div[2]/div/div[1]/label/i' },
-      { label: '35x35mm',       xpath: '//*[@id="__layout"]/div/div[1]/div[2]/section/div[1]/aside/form/div[2]/div/div[2]/label/i' },
-      { label: '40x40mm',       xpath: '//*[@id="__layout"]/div/div[1]/div[2]/section/div[1]/aside/form/div[2]/div/div[3]/label/i' },
-      { label: '45x45mm',       xpath: '//*[@id="__layout"]/div/div[1]/div[2]/section/div[1]/aside/form/div[2]/div/div[4]/label/i' },
-      { label: '50x50mm',       xpath: '//*[@id="__layout"]/div/div[1]/div[2]/section/div[1]/aside/form/div[2]/div/div[5]/label/i' },
-      { label: '55x55mm',       xpath: '//*[@id="__layout"]/div/div[1]/div[2]/section/div[1]/aside/form/div[2]/div/div[6]/label/i' },
+      { label: '30x30mm',       xpath: '//*[@id="__layout"]/div/div[1]/div/section/div[1]/aside/form/div[2]/div/div[1]/label/i' },
+      { label: '35x35mm',       xpath: '//*[@id="__layout"]/div/div[1]/div/section/div[1]/aside/form/div[2]/div/div[2]/label/i' },
+      { label: '40x40mm',       xpath: '//*[@id="__layout"]/div/div[1]/div/section/div[1]/aside/form/div[2]/div/div[3]/label/i' },
+      { label: '45x45mm',       xpath: '//*[@id="__layout"]/div/div[1]/div/section/div[1]/aside/form/div[2]/div/div[4]/label/i' },
+      { label: '50x50mm',       xpath: '//*[@id="__layout"]/div/div[1]/div/section/div[1]/aside/form/div[2]/div/div[5]/label/i' },
+      { label: '55x55mm',       xpath: '//*[@id="__layout"]/div/div[1]/div/section/div[1]/aside/form/div[2]/div/div[6]/label/i' },
     ];
 
     const rectangleSizes = [
-      { label: '53x33mm',       xpath: '//*[@id="__layout"]/div/div[1]/div[2]/section/div[1]/aside/form/div[2]/div/div[1]/label/i' },
-      { label: '55x38mm',       xpath: '//*[@id="__layout"]/div/div[1]/div[2]/section/div[1]/aside/form/div[2]/div/div[2]/label/i' },
-      { label: '60x41mm',       xpath: '//*[@id="__layout"]/div/div[1]/div[2]/section/div[1]/aside/form/div[2]/div/div[3]/label/i' },
-      { label: '65x45mm',       xpath: '//*[@id="__layout"]/div/div[1]/div[2]/section/div[1]/aside/form/div[2]/div/div[4]/label/i' },
-      { label: '80x55mm',       xpath: '//*[@id="__layout"]/div/div[1]/div[2]/section/div[1]/aside/form/div[2]/div/div[5]/label/i' },
-      { label: '90x65mm',       xpath: '//*[@id="__layout"]/div/div[1]/div[2]/section/div[1]/aside/form/div[2]/div/div[6]/label/i' },
+      { label: '53x33mm',       xpath: '//*[@id="__layout"]/div/div[1]/div/section/div[1]/aside/form/div[2]/div/div[1]/label/i' },
+      { label: '55x38mm',       xpath: '//*[@id="__layout"]/div/div[1]/div/section/div[1]/aside/form/div[2]/div/div[2]/label/i' },
+      { label: '60x41mm',       xpath: '//*[@id="__layout"]/div/div[1]/div/section/div[1]/aside/form/div[2]/div/div[3]/label/i' },
+      { label: '65x45mm',       xpath: '//*[@id="__layout"]/div/div[1]/div/section/div[1]/aside/form/div[2]/div/div[4]/label/i' },
+      { label: '80x55mm',       xpath: '//*[@id="__layout"]/div/div[1]/div/section/div[1]/aside/form/div[2]/div/div[5]/label/i' },
+      { label: '90x65mm',       xpath: '//*[@id="__layout"]/div/div[1]/div/section/div[1]/aside/form/div[2]/div/div[6]/label/i' },
     ];
 
     const customQuantities = [
-      { qty: 50,                xpath: '//*[@id="__layout"]/div/div[1]/div[2]/section/div[1]/aside/form/div[3]/div/div[1]/label/i' },
-      { qty: 100,               xpath: '//*[@id="__layout"]/div/div[1]/div[2]/section/div[1]/aside/form/div[3]/div/div[2]/label/i' },
-      { qty: 200,               xpath: '//*[@id="__layout"]/div/div[1]/div[2]/section/div[1]/aside/form/div[3]/div/div[3]/div/ul/li[1]' },
-      { qty: 300,               xpath: '//*[@id="__layout"]/div/div[1]/div[2]/section/div[1]/aside/form/div[3]/div/div[3]/div/ul/li[2]' },
-      { qty: 500,               xpath: '//*[@id="__layout"]/div/div[1]/div[2]/section/div[1]/aside/form/div[3]/div/div[3]/div/ul/li[3]' },
-      { qty: 1000,              xpath: '//*[@id="__layout"]/div/div[1]/div[2]/section/div[1]/aside/form/div[3]/div/div[3]/div/ul/li[4]' },
-      { qty: 2000,              xpath: '//*[@id="__layout"]/div/div[1]/div[2]/section/div[1]/aside/form/div[3]/div/div[3]/div/ul/li[5]' },
-      { qty: 5000,              xpath: '//*[@id="__layout"]/div/div[1]/div[2]/section/div[1]/aside/form/div[3]/div/div[3]/div/ul/li[6]' },
+      { qty: 50,                xpath: '//*[@id="__layout"]/div/div[1]/div/section/div[1]/aside/form/div[3]/div/div[1]/label/i' },
+      { qty: 100,               xpath: '//*[@id="__layout"]/div/div[1]/div/section/div[1]/aside/form/div[3]/div/div[2]/label/i' },
+      { qty: 200,               xpath: '//*[@id="__layout"]/div/div[1]/div/section/div[1]/aside/form/div[3]/div/div[3]/div/ul/li[1]' },
+      { qty: 300,               xpath: '//*[@id="__layout"]/div/div[1]/div/section/div[1]/aside/form/div[3]/div/div[3]/div/ul/li[2]' },
+      { qty: 500,               xpath: '//*[@id="__layout"]/div/div[1]/div/section/div[1]/aside/form/div[3]/div/div[3]/div/ul/li[3]' },
+      { qty: 1000,              xpath: '//*[@id="__layout"]/div/div[1]/div/section/div[1]/aside/form/div[3]/div/div[3]/div/ul/li[4]' },
+      { qty: 2000,              xpath: '//*[@id="__layout"]/div/div[1]/div/section/div[1]/aside/form/div[3]/div/div[3]/div/ul/li[5]' },
+      { qty: 5000,              xpath: '//*[@id="__layout"]/div/div[1]/div/section/div[1]/aside/form/div[3]/div/div[3]/div/ul/li[6]' },
     ];
 
     const quantities = [
-      { qty: 50,                xpath: '//*[@id="__layout"]/div/div[1]/div[2]/section/div[1]/aside/form/div[4]/div/div[1]/label/i' },
-      { qty: 100,               xpath: '//*[@id="__layout"]/div/div[1]/div[2]/section/div[1]/aside/form/div[4]/div/div[2]/label/i' },
-      { qty: 200,               xpath: '//*[@id="__layout"]/div/div[1]/div[2]/section/div[1]/aside/form/div[4]/div/div[3]/div/ul/li[1]' },
-      { qty: 300,               xpath: '//*[@id="__layout"]/div/div[1]/div[2]/section/div[1]/aside/form/div[4]/div/div[3]/div/ul/li[2]' },
-      { qty: 500,               xpath: '//*[@id="__layout"]/div/div[1]/div[2]/section/div[1]/aside/form/div[4]/div/div[3]/div/ul/li[3]' },
-      { qty: 1000,              xpath: '//*[@id="__layout"]/div/div[1]/div[2]/section/div[1]/aside/form/div[4]/div/div[3]/div/ul/li[4]' },
-      { qty: 2000,              xpath: '//*[@id="__layout"]/div/div[1]/div[2]/section/div[1]/aside/form/div[4]/div/div[3]/div/ul/li[5]' },
-      { qty: 5000,              xpath: '//*[@id="__layout"]/div/div[1]/div[2]/section/div[1]/aside/form/div[4]/div/div[3]/div/ul/li[6]' },
+      { qty: 50,                xpath: '//*[@id="__layout"]/div/div[1]/div/section/div[1]/aside/form/div[4]/div/div[1]/label/i' },
+      { qty: 100,               xpath: '//*[@id="__layout"]/div/div[1]/div/section/div[1]/aside/form/div[4]/div/div[2]/label/i' },
+      { qty: 200,               xpath: '//*[@id="__layout"]/div/div[1]/div/section/div[1]/aside/form/div[4]/div/div[3]/div/ul/li[1]' },
+      { qty: 300,               xpath: '//*[@id="__layout"]/div/div[1]/div/section/div[1]/aside/form/div[4]/div/div[3]/div/ul/li[2]' },
+      { qty: 500,               xpath: '//*[@id="__layout"]/div/div[1]/div/section/div[1]/aside/form/div[4]/div/div[3]/div/ul/li[3]' },
+      { qty: 1000,              xpath: '//*[@id="__layout"]/div/div[1]/div/section/div[1]/aside/form/div[4]/div/div[3]/div/ul/li[4]' },
+      { qty: 2000,              xpath: '//*[@id="__layout"]/div/div[1]/div/section/div[1]/aside/form/div[4]/div/div[3]/div/ul/li[5]' },
+      { qty: 5000,              xpath: '//*[@id="__layout"]/div/div[1]/div/section/div[1]/aside/form/div[4]/div/div[3]/div/ul/li[6]' },
     ];
 
   const uploadModalXPath          = '//*[@id="__layout"]/div/div[1]/header/div[3]/div';
@@ -126,9 +126,9 @@ test('🛒 Add to Cart Flow - Custom Magnets (stickerdot) - All Shapes', async (
     for (const size of sizes) {
       if (shape.name === 'Custom') {
         // CUSTOM SIZE LOGIC
-        const widthInput = page.locator('//*[@id="__layout"]/div/div[1]/div[2]/section/div[1]/aside/form/div[2]/div[1]/label[1]/input');
-        const heightInput = page.locator('//*[@id="__layout"]/div/div[1]/div[2]/section/div[1]/aside/form/div[2]/div[1]/label[2]/input');
-        const priceLocator = page.locator('//*[@id="__layout"]/div/div[1]/div[2]/section/div[1]/aside/form/div[5]/p/span[2]');
+        const widthInput = page.locator('//*[@id="__layout"]/div/div[1]/div/section/div[1]/aside/form/div[2]/div[1]/label[1]/input');
+        const heightInput = page.locator('//*[@id="__layout"]/div/div[1]/div/section/div[1]/aside/form/div[2]/div[1]/label[2]/input');
+        const priceLocator = page.locator('//*[@id="__layout"]/div/div[1]/div/section/div[1]/aside/form/div[5]/p/span[2]');
 
         console.log(`Custom Size: ${size.width}x${size.height}`);
         const oldPrice = (await priceLocator.textContent())?.trim() || '';
@@ -154,7 +154,7 @@ test('🛒 Add to Cart Flow - Custom Magnets (stickerdot) - All Shapes', async (
 
           // Expand quantities if needed
           const seeMoreButton = page.locator(
-            '//*[@id="__layout"]/div/div[1]/div[2]/section/div[1]/aside/form/div[3]/div/div[3]/div/label/i'
+            '//*[@id="__layout"]/div/div[1]/div/section/div[1]/aside/form/div[3]/div/div[3]/div/label/i'
           );
           if (await seeMoreButton.isVisible()) {
             await seeMoreButton.first().click();
@@ -165,13 +165,13 @@ test('🛒 Add to Cart Flow - Custom Magnets (stickerdot) - All Shapes', async (
           await page.waitForTimeout(1000);
 
           // Capture combo info and price
-          const comboInfo = (await page.locator('//*[@id="__layout"]/div/div[1]/div[2]/section/div[1]/aside/form/div[4]/p[1]').textContent())?.trim() || '';
-          const price = (await page.locator('//*[@id="__layout"]/div/div[1]/div[2]/section/div[1]/aside/form/div[5]/p/span[2]').textContent())?.trim() || '';
+          const comboInfo = (await page.locator('//*[@id="__layout"]/div/div[1]/div/section/div[1]/aside/form/div[4]/p[1]').textContent())?.trim() || '';
+          const price = (await page.locator('//*[@id="__layout"]/div/div[1]/div/section/div[1]/aside/form/div[5]/p/span[2]').textContent())?.trim() || '';
           console.log(`comboInfo: ${comboInfo}`);
           console.log(`price: ${price}`);
 
           // Extract shipping info
-          const shippingXPath = '//*[@id="__layout"]/div/div[1]/div[2]/section/div[1]/aside/form/div[4]/p[2]';
+          const shippingXPath = '//*[@id="__layout"]/div/div[1]/div/section/div[1]/aside/form/div[4]/p[2]';
 
           // Try to extract from comboInfo first
           let shipping = '';
@@ -198,7 +198,7 @@ test('🛒 Add to Cart Flow - Custom Magnets (stickerdot) - All Shapes', async (
           });
 
           //  Add to cart + upload
-          await scrollAndClick(page, '//*[@id="__layout"]/div/div[1]/div[2]/section/div[1]/aside/form/div[6]/div/button[1]', 'Add to Cart');
+          await scrollAndClick(page, '//*[@id="__layout"]/div/div[1]/div/section/div[1]/aside/form/div[6]/div/button[1]]', 'Add to Cart');
           try {
             await page.waitForSelector(uploadModalXPath, { timeout: 5000 });
           } catch {
@@ -241,7 +241,7 @@ test('🛒 Add to Cart Flow - Custom Magnets (stickerdot) - All Shapes', async (
           console.log(`Quantity: ${qty.qty}`);
 
           // Expand quantities if needed
-         const seeMoreButton = page.locator('//*[@id="__layout"]/div/div[1]/div[2]/section/div[1]/aside/form/div[4]/div/div[3]/div/label/i');
+         const seeMoreButton = page.locator('//*[@id="__layout"]/div/div[1]/div/section/div[1]/aside/form/div[4]/div/div[3]/div/label/i');
 
           if (await seeMoreButton.isVisible()) {
             await seeMoreButton.first().click();
@@ -252,13 +252,13 @@ test('🛒 Add to Cart Flow - Custom Magnets (stickerdot) - All Shapes', async (
           await page.waitForTimeout(800);
 
           // Capture combo info and price
-          const comboInfo = (await page.locator('//*[@id="__layout"]/div/div[1]/div[2]/section/div[1]/aside/form/div[5]/p[1]').textContent())?.trim() || '';
-          const price = (await page.locator('//*[@id="__layout"]/div/div[1]/div[2]/section/div[1]/aside/form/div[6]/p/span[2]').textContent())?.trim() || '';
+          const comboInfo = (await page.locator('//*[@id="__layout"]/div/div[1]/div/section/div[1]/aside/form/div[5]/p[1]').textContent())?.trim() || '';
+          const price = (await page.locator('//*[@id="__layout"]/div/div[1]/div/section/div[1]/aside/form/div[6]/p/span[2]').textContent())?.trim() || '';
           console.log(`comboInfo: ${comboInfo}`);
           console.log(`price: ${price}`);
 
           // Extract shipping info
-          const shippingXPath = '//*[@id="__layout"]/div/div[1]/div[2]/section/div[1]/aside/form/div[5]/p[2]';
+          const shippingXPath = '//*[@id="__layout"]/div/div[1]/div/section/div[1]/aside/form/div[5]/p[2]';
 
           // Try to extract from comboInfo first
           let shipping = '';
@@ -285,7 +285,7 @@ test('🛒 Add to Cart Flow - Custom Magnets (stickerdot) - All Shapes', async (
           });
 
           //  Add to cart + upload
-          await scrollAndClick(page, '//*[@id="__layout"]/div/div[1]/div[2]/section/div[1]/aside/form/div[7]/div/button[1]');
+          await scrollAndClick(page, '//*[@id="__layout"]/div/div[1]/div/section/div[1]/aside/form/div[7]/div/button[1]');
           try {
             await page.waitForSelector(uploadModalXPath, { timeout: 5000 });
           } catch {

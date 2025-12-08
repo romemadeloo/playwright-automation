@@ -58,38 +58,38 @@ test('Add to Cart Flow - Button Badges (stickerdot) - All Shapes', async ({ page
 
     // 3️ DEFINE TEST DATA
     const shapes = [
-      { name: 'Circle', xpath: '//*[@id="__layout"]/div/div[1]/div[2]/section/div[1]/aside/form/div[1]/div/div/div[1]' },
-      { name: 'Square', xpath: '//*[@id="__layout"]/div/div[1]/div[2]/section/div[1]/aside/form/div[1]/div/div/div[2]' },
-      { name: 'Heart', xpath: '//*[@id="__layout"]/div/div[1]/div[2]/section/div[1]/aside/form/div[1]/div/div/div[3]' }
+      { name: 'Circle', xpath: '//*[@id="__layout"]/div/div[1]/div/section/div[1]/aside/form/div[1]/div/div/div[1]/label/i/em' },
+      { name: 'Square', xpath: '//*[@id="__layout"]/div/div[1]/div/section/div[1]/aside/form/div[1]/div/div/div[2]/label/i/em' },
+      { name: 'Heart', xpath: '//*[@id="__layout"]/div/div[1]/div/section/div[1]/aside/form/div[1]/div/div/div[3]/label/i/em' }
     ];
 
     const circleSizes = [
-      { label: '32x32mm', xpath: '//*[@id="__layout"]/div/div[1]/div[2]/section/div[1]/aside/form/div[2]/div/div[1]' },
-      { label: '44x44mm', xpath: '//*[@id="__layout"]/div/div[1]/div[2]/section/div[1]/aside/form/div[2]/div/div[2]' },
-      { label: '58x58mm', xpath: '//*[@id="__layout"]/div/div[1]/div[2]/section/div[1]/aside/form/div[2]/div/div[3]' },
-      { label: '75x75mm', xpath: '//*[@id="__layout"]/div/div[1]/div[2]/section/div[1]/aside/form/div[2]/div/div[4]' }
+      { label: '32x32mm', xpath: '//*[@id="__layout"]/div/div[1]/div/section/div[1]/aside/form/div[2]/div/div[1]/label/i' },
+      { label: '44x44mm', xpath: '//*[@id="__layout"]/div/div[1]/div/section/div[1]/aside/form/div[2]/div/div[2]/label/i' },
+      { label: '58x58mm', xpath: '//*[@id="__layout"]/div/div[1]/div/section/div[1]/aside/form/div[2]/div/div[3]/label/i' },
+      { label: '75x75mm', xpath: '//*[@id="__layout"]/div/div[1]/div/section/div[1]/aside/form/div[2]/div/div[4]/label/i' }
     ];
 
     const finishings = [
-      { name: 'Gloss', xpath: '//*[@id="__layout"]/div/div[1]/div[2]/section/div[1]/aside/form/div[4]/div/div[1]/label/i' },
-      { name: 'Matte', xpath: '//*[@id="__layout"]/div/div[1]/div[2]/section/div[1]/aside/form/div[4]/div/div[2]/label/i' }
+      { name: 'Gloss', xpath: '//*[@id="__layout"]/div/div[1]/div/section/div[1]/aside/form/div[4]/div/div[1]/label/i' },
+      { name: 'Matte', xpath: '//*[@id="__layout"]/div/div[1]/div/section/div[1]/aside/form/div[4]/div/div[2]/label/i' }
     ];
 
     const quantities = [
-      { qty: 10, xpath: '//*[@id="__layout"]/div/div[1]/div[2]/section/div[1]/aside/form/div[5]/div/div[1]/label/i' },
-      { qty: 20, xpath: '//*[@id="__layout"]/div/div[1]/div[2]/section/div[1]/aside/form/div[5]/div/div[2]/label/i' },
-      { qty: 30, xpath: '//*[@id="__layout"]/div/div[1]/div[2]/section/div[1]/aside/form/div[5]/div[1]/div[3]/div/ul/li[1]' },
-      { qty: 50, xpath: '//*[@id="__layout"]/div/div[1]/div[2]/section/div[1]/aside/form/div[5]/div[1]/div[3]/div/ul/li[2]' },
-      { qty: 100, xpath: '//*[@id="__layout"]/div/div[1]/div[2]/section/div[1]/aside/form/div[5]/div[1]/div[3]/div/ul/li[3]' },
-      { qty: 200, xpath: '//*[@id="__layout"]/div/div[1]/div[2]/section/div[1]/aside/form/div[5]/div[1]/div[3]/div/ul/li[4]' },
-      { qty: 300, xpath: '//*[@id="__layout"]/div/div[1]/div[2]/section/div[1]/aside/form/div[5]/div[1]/div[3]/div/ul/li[5]' },
-      { qty: 500, xpath: '//*[@id="__layout"]/div/div[1]/div[2]/section/div[1]/aside/form/div[5]/div[1]/div[3]/div/ul/li[6]' },
-      { qty: 1000, xpath: '//*[@id="__layout"]/div/div[1]/div[2]/section/div[1]/aside/form/div[5]/div[1]/div[3]/div/ul/li[7]' }
+      { qty: 10, xpath: '//*[@id="__layout"]/div/div[1]/div/section/div[1]/aside/form/div[5]/div/div[1]/label/i' },
+      { qty: 20, xpath: '//*[@id="__layout"]/div/div[1]/div/section/div[1]/aside/form/div[5]/div/div[2]/label/i' },
+      { qty: 30, xpath: '//*[@id="__layout"]/div/div[1]/div/section/div[1]/aside/form/div[5]/div/div[3]/div/ul/li[1]' },
+      { qty: 50, xpath: '//*[@id="__layout"]/div/div[1]/div/section/div[1]/aside/form/div[5]/div/div[3]/div/ul/li[2]' },
+      { qty: 100, xpath: '//*[@id="__layout"]/div/div[1]/div/section/div[1]/aside/form/div[5]/div/div[3]/div/ul/li[3]' },
+      { qty: 200, xpath: '//*[@id="__layout"]/div/div[1]/div/section/div[1]/aside/form/div[5]/div/div[3]/div/ul/li[4]' },
+      { qty: 300, xpath: '//*[@id="__layout"]/div/div[1]/div/section/div[1]/aside/form/div[5]/div/div[3]/div/ul/li[5]' },
+      { qty: 500, xpath: '//*[@id="__layout"]/div/div[1]/div/section/div[1]/aside/form/div[5]/div/div[3]/div/ul/li[6]' },
+      { qty: 1000, xpath: '//*[@id="__layout"]/div/div[1]/div/section/div[1]/aside/form/div[5]/div/div[3]/div/ul/li[7]' }
     ];
 
     const packagingOptions = [
-      { label: 'No', xpath: '//*[@id="__layout"]/div/div[1]/div[2]/section/div[1]/aside/form/div[6]/div/div[1]/label/i' },
-      { label: 'Yes', xpath: '//*[@id="__layout"]/div/div[1]/div[2]/section/div[1]/aside/form/div[6]/div/div[2]/label/i' }
+      { label: 'No', xpath: '//*[@id="__layout"]/div/div[1]/div/section/div[1]/aside/form/div[6]/div/div[1]/label/i' },
+      { label: 'Yes', xpath: '//*[@id="__layout"]/div/div[1]/div/section/div[1]/aside/form/div[6]/div/div[2]/label/i' }
     ];
 
   const uploadModalXPath = '//*[@id="__layout"]/div/div[1]/header/div[3]/div';
@@ -109,7 +109,7 @@ test('Add to Cart Flow - Button Badges (stickerdot) - All Shapes', async ({ page
 
       const sizes = shape.name === 'Circle'
         ? circleSizes
-        : [{ label: shape.name === 'Square' ? '37x37mm' : '57x51mm', xpath: '//*[@id="__layout"]/div/div[1]/div[2]/section/div[1]/aside/form/div[2]/div/div/label/i' }];
+        : [{ label: shape.name === 'Square' ? '37x37mm' : '57x51mm', xpath: '//*[@id="__layout"]/div/div[1]/div/section/div[1]/aside/form/div[2]/div/div/label/i' }];
 
       for (const size of sizes) {
         await scrollAndClick(page, size.xpath, `Size: ${size.label}`);
@@ -127,7 +127,7 @@ test('Add to Cart Flow - Button Badges (stickerdot) - All Shapes', async ({ page
             console.log(`Quantity: ${qty.qty}`);
 
             const seeMoreButton = page.locator(
-              '//*[@id="__layout"]/div/div[1]/div[2]/section/div[1]/aside/form/div[5]/div/div[3]/div/label/i'
+              '//*[@id="__layout"]/div/div[1]/div/section/div[1]/aside/form/div[5]/div/div[3]/div/label/i'
             );
             if (await seeMoreButton.isVisible()) {
               await seeMoreButton.first().click();
@@ -144,15 +144,15 @@ test('Add to Cart Flow - Button Badges (stickerdot) - All Shapes', async ({ page
                 await page.waitForTimeout(1000);
 
                 // Get price and combo info
-                const comboInfo = (await page.locator('//*[@id="__layout"]/div/div[1]/div[2]/section/div[1]/aside/form/div[7]/p[1]').textContent())?.trim() || '';
-                const priceText = await page.locator('//*[@id="__layout"]/div/div[1]/div[2]/section/div[1]/aside/form/div[8]/p/span[2]').textContent();
+                const comboInfo = (await page.locator('//*[@id="__layout"]/div/div[1]/div/section/div[1]/aside/form/div[7]/p[1]').textContent())?.trim() || '';
+                const priceText = await page.locator('//*[@id="__layout"]/div/div[1]/div/section/div[1]/aside/form/div[8]/p/span[2]').textContent();
                 const priceValue = parseFloat(priceText.replace(/[^0-9.]/g, '')) || 0;
 
                 console.log(`Combo Info: ${comboInfo}`);
                 console.log(`Price: ${priceText}`);
 
                 // Extract shipping info
-                const shippingXPath = '//*[@id="__layout"]/div/div[1]/div[2]/section/div[1]/aside/form/div[7]/p[2]';
+                const shippingXPath = '//*[@id="__layout"]/div/div[1]/div/section/div[1]/aside/form/div[7]/p[2]';
 
                 // Try to extract from comboInfo first
                 let shipping = '';
@@ -181,7 +181,7 @@ test('Add to Cart Flow - Button Badges (stickerdot) - All Shapes', async ({ page
                 });
 
                 // Add to Cart
-                await scrollAndClick(page, '//*[@id="__layout"]/div/div[1]/div[2]/section/div[1]/aside/form/div[9]/div/button[1]', 'Add to Cart');
+                await scrollAndClick(page, '//*[@id="__layout"]/div/div[1]/div/section/div[1]/aside/form/div[9]/div/button[1]', 'Add to Cart');
                 await page.waitForSelector(uploadModalXPath, { timeout: 5000 });
 
                 const filePath = `Materials/${uploadCounter}.png`;

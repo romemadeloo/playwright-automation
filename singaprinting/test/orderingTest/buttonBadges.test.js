@@ -34,6 +34,29 @@ async function scrollAndClick(page, xpath, description) {
   }
 }
 
+async function waitForPriceUpdate(page, priceXPath, previousPrice) {
+  const priceLocator = page.locator(`xpath=${priceXPath}`);
+
+  // Wait for it to be visible
+  await priceLocator.waitFor({ state: 'visible', timeout: 10000 });
+
+  // Poll every 200ms until price changes
+  for (let i = 0; i < 50; i++) {  // max 10 seconds
+    const newPriceText = await priceLocator.textContent();
+    const newPrice = parseFloat(newPriceText.replace(/[^0-9.]/g, ''));
+
+    if (newPrice !== previousPrice && !isNaN(newPrice)) {
+      return newPrice; 
+    }
+
+    await page.waitForTimeout(500);
+  }
+
+  console.warn(`⚠️ Price did NOT update within timeout. Keeping old price.`);
+  return previousPrice;
+}
+
+
 test('🛒 Add to Cart Flow - Button Badges (SingaPrinting) - All Shapes', async ({ page }) => {
   const env = process.env.ENV || 'dev';
   const targetEnv = sgConfig.environment[env];
@@ -113,15 +136,17 @@ test('🛒 Add to Cart Flow - Button Badges (SingaPrinting) - All Shapes', async
 
       for (const size of sizes) {
         await scrollAndClick(page, size.xpath, `Size: ${size.label}`);
-        await page.waitForTimeout(800);
+        prevPrice = await waitForPriceUpdate(page, priceXPath, prevPrice);
+
 
         const applicableFinishings = shape.name === 'Circle'
           ? finishings.filter(f => f.name === 'Gloss')
           : finishings;
 
         for (const finishing of applicableFinishings) {
-          await scrollAndClick(page, finishing.xpath, `Finishing: ${finishing.name}`);
-          await page.waitForTimeout(800);
+        await scrollAndClick(page, finishing.xpath, `Finishing: ${finishing.name}`);
+        prevPrice = await waitForPriceUpdate(page, priceXPath, prevPrice);
+
 
           for (const qty of quantities) {
             console.log(`🧮 Quantity: ${qty.qty}`);
@@ -135,19 +160,24 @@ test('🛒 Add to Cart Flow - Button Badges (SingaPrinting) - All Shapes', async
             }
 
             await scrollAndClick(page, qty.xpath, `Quantity: ${qty.qty}`);
-            await page.waitForTimeout(1000);
+            prevPrice = await waitForPriceUpdate(page, priceXPath, prevPrice);
+
 
             // 🎁 INDIVIDUAL PACKAGING OPTIONS LOOP
             for (const packaging of packagingOptions) {
             let priceValue = 0;
 
             try {
-              await scrollAndClick(page, packaging.xpath, `Individual Packaging: ${packaging.label}`);
-              await page.waitForTimeout(800);
+              await scrollAndClick(page, packaging.xpath, `Packaging: ${packaging.label}`);
+              prevPrice = await waitForPriceUpdate(page, priceXPath, prevPrice);
+
 
               // Get price after selecting this packaging
-              const priceText = await page.locator('xpath=//*[@id="product_details"]/div[1]/aside/div[3]/div[1]/h2').textContent();
-              priceValue = parseFloat(priceText.replace(/[^0-9.]/g, ''));
+              const priceXPath = '//*[@id="product_details"]/div[1]/aside/div[3]/div[1]/h2';
+
+              const prevPriceText = await page.locator(`xpath=${priceXPath}`).textContent();
+              let prevPrice = parseFloat(prevPriceText.replace(/[^0-9.]/g, ''));
+
 
               // Save results
               results.push({
