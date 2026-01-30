@@ -6,7 +6,7 @@ const targetEnv = sgConfig.environment[env];
 const { credentials, xpaths } = sgConfig;
 const baseUrl = targetEnv.baseUrl;
 
-test(`Login Test - SingaPrinting (${env})`, async ({ page }) => {
+test(`Login Test -  SingaPrinting (${env})`, async ({ page }) => {
   console.log(`🧭 Running on environment: ${env}`);
   console.log(`🌐 Base URL: ${baseUrl}`);
 
